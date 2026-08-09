@@ -1,0 +1,89 @@
+                                    USER
+ ┌─────────────────────────────────────────────────────────────┐
+ │ name                                                       │
+ │ email                                                      │
+ │ password                                                   │
+ │ role (customer | restaurant | admin)                       │
+ │ phone                                                      │
+ │ address                                                    │
+ └─────────────────────────────────────────────────────────────┘
+              │
+              │ owns
+              ▼
+        ┌───────────────────┐
+        │   RESTAURANT      │
+        ├───────────────────┤
+        │ owner (User ID)   │
+        │ name              │
+        │ description       │
+        │ logo              │
+        │ address           │
+        │ phone             │
+        │ rating            │
+        │ openingHours      │
+        └───────────────────┘
+              │
+      ┌───────┴────────┐
+      │                │
+ has many          has many
+      ▼                ▼
+┌──────────────┐   ┌──────────────┐
+│     FOOD     │   │    REVIEW    │
+├──────────────┤   ├──────────────┤
+│ restaurantID │   │ customerID   │
+│ name         │   │ restaurantID │
+│ description  │   │ rating       │
+│ category     │   │ comment      │
+│ price        │   └──────────────┘
+│ image        │          ▲
+│ available    │          │ written by
+└──────────────┘          │
+      ▲                   │
+      │                   │
+      │             ┌──────────────┐
+      │             │     USER     │
+      │             └──────────────┘
+      │
+      ├──────────────┐
+      │              │
+ stored in      ordered in
+      ▼              ▼
+┌──────────────┐  ┌─────────────────────┐
+│     CART     │  │        ORDER        │
+├──────────────┤  ├─────────────────────┤
+│ userID       │  │ customerID          │
+│ foodID       │  │ restaurantID        │
+│ quantity     │  │ foodID              │
+│ totalPrice   │  │ quantity            │
+└──────────────┘  │ totalAmount         │
+                  │ paymentStatus       │
+                  │ orderStatus         │
+                  └─────────────────────┘
+                  
+
+Model Relationship
+User
+│
+├── owns ─────────────► Restaurant
+│
+├── has ──────────────► Cart
+│
+├── places ───────────► Order
+│
+└── writes ───────────► Review
+
+
+Restaurant
+│
+├── has many ─────────► Food
+│
+├── receives ─────────► Order
+│
+└── has many ─────────► Review
+
+
+Food
+│
+├── belongs to ───────► Restaurant
+│
+└── stored in ────────► Cart & Order
